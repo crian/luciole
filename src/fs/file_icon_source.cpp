@@ -125,6 +125,9 @@ void luciole::FileIconPool::setLocalFolder(const char* path) {
       {g_get_user_special_dir(G_USER_DIRECTORY_PUBLIC_SHARE), "folder-publicshare", true},
       {g_get_user_special_dir(G_USER_DIRECTORY_TEMPLATES), "folder-templates", true},
       {g_get_user_special_dir(G_USER_DIRECTORY_VIDEOS), "folder-videos", true},
+#if GLIB_CHECK_VERSION(2, 90, 0)
+      {g_get_user_special_dir(G_USER_DIRECTORY_PROJECTS), "folder-projects", true},
+#endif
   };
   m_special.clear();
   if (path == nullptr) {
